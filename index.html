@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Spoken Dutch lessons with every phrase in Dutch, English, and Kinyarwanda.">
+  <title>Naast elkaar — Dutch, English, Kinyarwanda</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --paper: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #e3d9c8;
+  --green: #1e5c45;
+  --green-soft: #e7f3ec;
+  --clay: #b85a2a;
+  --clay-soft: #f8ece3;
+  --shadow: 0 10px 30px rgba(48, 32, 14, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(30, 92, 69, 0.08), transparent 180px),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.phrase, .line, .choice, .lede, .note p, legend, .card {
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, .brand-nl, .nl, .prompt {
+  font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--green); }
+
+button, input { font: inherit; }
+
+.wrap {
+  width: min(1040px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: rgba(243, 239, 230, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 0;
+}
+
+.brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-nl {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.brand-sub, .muted, .meta, .say, .lang-label, .kicker {
+  color: var(--muted);
+}
+
+.brand-sub, .meta, .kicker, .lang-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.score-pill {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+main { padding: 22px 0 48px; }
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 6vw, 3.3rem);
+  line-height: 1.05;
+}
+
+.lede {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.lede + .lede { margin-top: 8px; }
+
+.lede[lang="rw"] { color: var(--green); }
+
+.bar {
+  height: 8px;
+  margin: 18px 0 8px;
+  border-radius: 999px;
+  background: #e7e0d4;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+.progress-copy { margin: 0 0 18px; }
+
+.lesson-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "num title"
+    "num meta";
+  gap: 2px 12px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover { border-color: #c9bba6; }
+
+.card.passed { border-color: #b7d4c6; background: linear-gradient(180deg, var(--green-soft), var(--paper) 42%); }
+
+.num {
+  grid-area: num;
+  align-self: center;
+  min-width: 2.2rem;
+  color: var(--clay);
+  font-family: Palatino, Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.card-title { grid-area: title; }
+
+.card .nl { display: block; font-size: 1.2rem; line-height: 1.2; }
+
+.card .sub { display: block; color: var(--muted); font-size: 0.92rem; }
+
+.meta { grid-area: meta; margin-top: 4px; text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+
+.key {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.key summary { cursor: pointer; font-weight: 650; }
+
+.key ul { margin: 10px 0 0; padding-left: 18px; }
+
+.key li + li { margin-top: 4px; }
+
+.lesson-head h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+
+.tri { margin: 4px 0 0; color: var(--muted); }
+
+.hint-key {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+}
+
+.note, .panel {
+  margin-top: 18px;
+  padding: 14px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.note h2, .panel h2 { margin: 0 0 10px; font-size: 1.25rem; }
+
+.note-grid { display: grid; gap: 8px 18px; }
+
+.note p { margin: 0 0 12px; }
+
+.kicker { display: block; margin-bottom: 4px; }
+
+.group {
+  margin: 18px 0 0;
+  font-size: 1rem;
+}
+
+.phrase-head { display: none; }
+
+.phrase {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  row-gap: 3px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.phrase .nl {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.25;
+}
+
+.phrase .say {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-style: italic;
+}
+
+.phrase .speak {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.phrase .en, .phrase .rw {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.phrase .rw { color: var(--green); }
+
+.lang-label {
+  display: inline-block;
+  min-width: 7.2rem;
+  margin-right: 6px;
+}
+
+.speak {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.speak:hover, .speak[aria-pressed="true"] { background: var(--green-soft); }
+
+.speak svg { display: block; margin: 0 auto; }
+
+.speak-status {
+  min-height: 1.3em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 4px 8px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.who {
+  margin: 0;
+  color: var(--clay);
+  font-family: Palatino, Georgia, serif;
+  font-weight: 700;
+}
+
+.line .nl, .line .say, .line .en, .line .rw { margin: 0; }
+
+.line .say { font-style: italic; font-size: 0.92rem; }
+
+.line .rw { color: var(--green); }
+
+.dialogue + .dialogue { margin-top: 8px; }
+
+fieldset {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+legend { padding: 0; }
+
+legend span {
+  display: block;
+}
+
+legend span[lang="rw"] { color: var(--green); }
+
+.prompt {
+  margin: 8px 0;
+  font-size: 1.35rem;
+}
+
+.choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.choice.right { border-color: var(--green); background: var(--green-soft); }
+
+.choice.wrong { border-color: var(--clay); background: var(--clay-soft); }
+
+.choice input { margin-top: 4px; }
+
+.actions, .pager {
+  display: grid;
+  gap: 8px;
+}
+
+.actions { grid-template-columns: 1fr 1fr; margin-top: 4px; }
+
+.btn, .pager a, .pager span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn.primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+}
+
+.btn.ghost { background: transparent; cursor: pointer; }
+
+.pager { margin-top: 18px; }
+
+.pager span { color: var(--muted); }
+
+.quiz-status {
+  margin: 12px 0 0;
+  font-weight: 650;
+}
+
+.foot {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.loading { padding: 24px; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (min-width: 720px) {
+  .lesson-list { grid-template-columns: 1fr 1fr; }
+  .note-grid { grid-template-columns: 1fr 1fr; }
+  .pager { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+  .pager .next { justify-content: flex-end; }
+}
+
+@media (min-width: 840px) {
+  .phrase-head,
+  .phrase {
+    display: grid;
+    grid-template-columns: minmax(150px, 1.15fr) minmax(128px, 0.9fr) minmax(140px, 1fr) minmax(160px, 1.15fr) 44px;
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .phrase-head {
+    padding: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .phrase .nl,
+  .phrase .say,
+  .phrase .en,
+  .phrase .rw,
+  .phrase .speak {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .lang-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <p class="loading">Loading lessons…</p>
+  </div>
+  <noscript>
+    <p class="loading">Turn on JavaScript to read the lessons. The site still has no account and no server of its own.</p>
+  </noscript>
+  <script>
+window.LESSONS = [
+  {
+    id: "greetings",
+    number: 1,
+    nl: "Groeten",
+    en: "Greetings",
+    rw: "Indamukanyo",
+    note: {
+      en: "Use u with someone you do not know, and je with a friend. Dank u wel is the formal thank you. Dank je wel is the informal one. The Dutch g is a scrape in the throat, like ch in Scottish loch. You hear it in goed and graag.",
+      rw: "Koresha u iyo uvugana n’umuntu utazi. Koresha je iyo uvugana n’inshuti. Dank u wel ni ikinyabupfura. Dank je wel ni ku bagenzi. Inyuguti g ivugwa mu muhogo, nk’ijwi rya ch muri loch."
+    },
+    items: [
+      { group: { nl: "Groeten", en: "Greetings", rw: "Indamukanyo" }, nl: "Hallo", say: "HAH-loh", en: "Hello", rw: "Muraho" },
+      { nl: "Goedemorgen", say: "KHOO-duh-MOR-khun", en: "Good morning", rw: "Mwaramutse" },
+      { nl: "Goedemiddag", say: "KHOO-duh-MI-dakh", en: "Good afternoon", rw: "Mwiriwe" },
+      { nl: "Goedenavond", say: "KHOO-dun-AH-vont", en: "Good evening", rw: "Mwiriwe neza" },
+      { nl: "Welterusten", say: "VEL-tuh-RÜS-tun", en: "Good night", rw: "Muramuke" },
+      { nl: "Tot ziens", say: "tot ZEENS", en: "Goodbye", rw: "Murabeho" },
+      { nl: "Dag", say: "dakh", en: "Bye", rw: "Murabeho" },
+      { nl: "Hoe gaat het?", say: "hoo KHAHT hut", en: "How are you?", rw: "Amakuru?" },
+      { group: { nl: "Beleefd", en: "Polite words", rw: "Ikinyabupfura" }, nl: "Alstublieft", say: "ahl-stü-BLEEFT", en: "Please (formal)", rw: "Nyamuneka" },
+      { nl: "Alsjeblieft", say: "AHL-shuh-BLEEFT", en: "Please (informal)", rw: "Nyamuneka" },
+      { nl: "Dank u wel", say: "dahnk ü VEL", en: "Thank you (formal)", rw: "Murakoze" },
+      { nl: "Dank je wel", say: "dahnk yuh VEL", en: "Thank you (informal)", rw: "Urakoze" },
+      { nl: "Graag gedaan", say: "KHRAHKH khuh-DAHN", en: "You’re welcome", rw: "Nta kibazo" },
+      { nl: "Ja", say: "yah", en: "Yes", rw: "Yego" },
+      { nl: "Nee", say: "nay", en: "No", rw: "Oya" },
+      { nl: "Sorry", say: "SOR-ree", en: "Sorry", rw: "Mbabarira" },
+      { nl: "Het spijt me", say: "hut SPAYT muh", en: "I’m sorry", rw: "Mbabarira" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "’s Ochtends", en: "In the morning", rw: "Mu gitondo" },
+        lines: [
+          { who: "A", nl: "Goedemorgen!", say: "KHOO-duh-MOR-khun", en: "Good morning!", rw: "Mwaramutse!" },
+          { who: "B", nl: "Goedemorgen. Hoe gaat het?", say: "KHOO-duh-MOR-khun. hoo KHAHT hut", en: "Good morning. How are you?", rw: "Mwaramutse. Amakuru?" },
+          { who: "A", nl: "Goed, dank u. En met u?", say: "khoot, dahnk ü. en met ü", en: "Well, thank you. And you?", rw: "Ni meza, murakoze. Nawe se?" },
+          { who: "B", nl: "Ook goed, dank u wel.", say: "ohk khoot, dahnk ü VEL", en: "Well too, thank you.", rw: "Ni meza na njye, murakoze." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "Dank u wel",
+        choices: [
+          { en: "Thank you (formal)", rw: "Murakoze" },
+          { en: "Please (formal)", rw: "Nyamuneka" },
+          { en: "Goodbye", rw: "Murabeho" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "When do you say this?", rw: "Iki kivugwa ryari?" },
+        prompt: "Goedemorgen",
+        choices: [
+          { en: "In the morning", rw: "Mu gitondo" },
+          { en: "Late at night, as you leave", rw: "Nijoro, iyo umusezera" },
+          { en: "Only with close friends", rw: "Ku bagenzi gusa" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Which Dutch phrase is the goodbye?", rw: "Ni irihe jambo risobanura kwisuzuma?" },
+        choices: [
+          { nl: "Tot ziens" },
+          { nl: "Ja" },
+          { nl: "Hoe gaat het?" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does Nee mean?", rw: "Nee bisobanura iki?" },
+        prompt: "Nee",
+        choices: [
+          { en: "No", rw: "Oya" },
+          { en: "Yes", rw: "Yego" },
+          { en: "Sorry", rw: "Mbabarira" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "introductions",
+    number: 2,
+    nl: "Voorstellen",
+    en: "Introductions",
+    rw: "Izina n’aho uturuka",
+    note: {
+      en: "A yes-or-no question often starts with the verb: Spreek je Engels? Ik heet… means “I am called”. Kom uit is “come from”. Woon is “live”. Language names take a capital in Dutch: Nederlands, Engels, Kinyarwanda.",
+      rw: "Ikibazo gisubizwa na yego cyangwa oya gishobora gutangirana n’igikorwa: Spreek je Engels? Ik heet… bisobanura nitwa. Kom uit bisobanura nturuka. Woon bisobanura ntuye. Amazina y’indimi mu kinyaholandi atangirira n’inyuguti nkuru."
+    },
+    items: [
+      { nl: "Ik heet…", speak: "Ik heet Marie", say: "ik HAYT", en: "My name is…", rw: "Nitwa…" },
+      { nl: "Hoe heet je?", say: "hoo HAYT yuh", en: "What is your name? (informal)", rw: "Witwa nde?" },
+      { nl: "Hoe heet u?", say: "hoo HAYT ü", en: "What is your name? (formal)", rw: "Mwitwa nde?" },
+      { nl: "Aangenaam", say: "AHN-khuh-nahm", en: "Nice to meet you", rw: "Nishimiye kukumenya" },
+      { nl: "Waar kom je vandaan?", say: "vahr kom yuh vahn-DAHN", en: "Where are you from?", rw: "Uturuka he?" },
+      { nl: "Ik kom uit Rwanda", say: "ik kom out rwan-DAH", en: "I come from Rwanda", rw: "Nturuka mu Rwanda" },
+      { nl: "Ik woon in Amsterdam", say: "ik vohn in ahm-stur-DAHM", en: "I live in Amsterdam", rw: "Ntuye i Amsterdam" },
+      { nl: "Ik spreek een beetje Nederlands", say: "ik sprayk un BAY-chuh NAY-dur-lahnts", en: "I speak a little Dutch", rw: "Mvuga Ikinyaholandi gacye" },
+      { nl: "Spreek je Engels?", say: "sprayk yuh ENG-uls", en: "Do you speak English?", rw: "Uvuga Icyongereza?" },
+      { nl: "Ja, een beetje", say: "yah, un BAY-chuh", en: "Yes, a little", rw: "Yego, gacye" },
+      { nl: "Ik spreek Kinyarwanda", say: "ik sprayk kin-yah-RWAHN-dah", en: "I speak Kinyarwanda", rw: "Mvuga Ikinyarwanda" },
+      { nl: "En jij?", say: "en YAY", en: "And you?", rw: "Nawe se?" },
+      { nl: "Ik begrijp het niet", say: "ik buh-KHRAYP hut neet", en: "I don’t understand", rw: "Simbyumva" },
+      { nl: "Kunt u dat herhalen?", say: "kunt ü dat her-HAH-lun", en: "Can you repeat that?", rw: "Ushobora gusubiramo?" },
+      { nl: "Langzaam, alstublieft", say: "LAHNG-zahm, ahl-stü-BLEEFT", en: "Slowly, please", rw: "Buhoro, nyamuneka" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "Elkaar leren kennen", en: "Getting to know each other", rw: "Kumenyana" },
+        lines: [
+          { who: "A", nl: "Hallo! Ik heet Marie. Hoe heet je?", say: "HAH-loh. ik HAYT mah-REE. hoo HAYT yuh", en: "Hello! My name is Marie. What is your name?", rw: "Muraho! Nitwa Marie. Witwa nde?" },
+          { who: "B", nl: "Ik heet Eric. Aangenaam.", say: "ik HAYT AY-rik. AHN-khuh-nahm", en: "My name is Eric. Nice to meet you.", rw: "Nitwa Eric. Nishimiye kukumenya." },
+          { who: "A", nl: "Waar kom je vandaan?", say: "vahr kom yuh vahn-DAHN", en: "Where are you from?", rw: "Uturuka he?" },
+          { who: "B", nl: "Ik kom uit Rwanda. En jij?", say: "ik kom out rwan-DAH. en YAY", en: "I come from Rwanda. And you?", rw: "Nturuka mu Rwanda. Nawe se?" },
+          { who: "A", nl: "Ik woon in Utrecht. Spreek je Nederlands?", say: "ik vohn in Ü-trekht. sprayk yuh NAY-dur-lahnts", en: "I live in Utrecht. Do you speak Dutch?", rw: "Ntuye i Utrecht. Uvuga Ikinyaholandi?" },
+          { who: "B", nl: "Een beetje. Langzaam, alsjeblieft.", say: "un BAY-chuh. LAHNG-zahm, AHL-shuh-BLEEFT", en: "A little. Slowly, please.", rw: "Gacye. Buhoro, nyamuneka." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "Ik heet Eric",
+        choices: [
+          { en: "My name is Eric", rw: "Nitwa Eric" },
+          { en: "I live in Eric", rw: "Ntuye i Eric" },
+          { en: "I come from Eric", rw: "Nturuka i Eric" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What is this question asking?", rw: "Iki kibazo kibaza iki?" },
+        prompt: "Waar kom je vandaan?",
+        choices: [
+          { en: "Where are you from?", rw: "Uturuka he?" },
+          { en: "What time is it?", rw: "Ni saa zingahe?" },
+          { en: "How much is it?", rw: "Igura angahe?" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "How do you ask someone to say it again?", rw: "Usaba gute ko basubiramo?" },
+        choices: [
+          { nl: "Kunt u dat herhalen?" },
+          { nl: "Ik woon in Utrecht" },
+          { nl: "Goedemorgen" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "Ik begrijp het niet",
+        choices: [
+          { en: "I don’t understand", rw: "Simbyumva" },
+          { en: "I speak Dutch well", rw: "Mvuga Ikinyaholandi neza" },
+          { en: "Nice to meet you", rw: "Nishimiye kukumenya" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "numbers",
+    number: 3,
+    nl: "Getallen",
+    en: "Numbers",
+    rw: "Imibare",
+    note: {
+      en: "These are the forms you use when you count out loud: een, twee, drie. The number een (AYN) is not the little word een (un), which means “a”. Vijf uses ij, so it sounds like vayf. In Kinyarwanda the counting list is rimwe, kabiri, gatatu… Eight is umunani here; some lists write umunane. After a noun the Kinyarwanda prefix changes, for example abantu babiri for two people. This lesson stays with the counting forms.",
+      rw: "Izi ni imibare uvuga iyo ubara: een, twee, drie. Een yo kubara (AYN) si een isobanura “kimwe” (un). Vijf ifite ijwi ij. Umubare wa munani hano ni umunani; hari n’abandika umunane. Umubare ukurikira izina uhita uhinda intangiriro, urugero abantu babiri. Iri somo rikoresha imibare yo kubara gusa."
+    },
+    items: [
+      { nl: "nul", say: "nül", en: "zero", rw: "zeru" },
+      { nl: "een", say: "ayn", en: "one", rw: "rimwe" },
+      { nl: "twee", say: "tway", en: "two", rw: "kabiri" },
+      { nl: "drie", say: "dree", en: "three", rw: "gatatu" },
+      { nl: "vier", say: "veer", en: "four", rw: "kane" },
+      { nl: "vijf", say: "vayf", en: "five", rw: "gatanu" },
+      { nl: "zes", say: "zes", en: "six", rw: "gatandatu" },
+      { nl: "zeven", say: "ZAY-vun", en: "seven", rw: "karindwi" },
+      { nl: "acht", say: "ahkht", en: "eight", rw: "umunani" },
+      { nl: "negen", say: "NAY-khun", en: "nine", rw: "icyenda" },
+      { nl: "tien", say: "teen", en: "ten", rw: "icumi" },
+      { nl: "elf", say: "elf", en: "eleven", rw: "cumi na rimwe" },
+      { nl: "twaalf", say: "tvahlf", en: "twelve", rw: "cumi na kabiri" },
+      { nl: "twintig", say: "TVIN-tikh", en: "twenty", rw: "makumyabiri" },
+      { nl: "honderd", say: "HON-durt", en: "one hundred", rw: "ijana" },
+      { nl: "Hoeveel?", say: "HOO-vayl", en: "How many?", rw: "Ni ingahe?" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "Brood kopen", en: "Buying bread", rw: "Kugura umugati" },
+        lines: [
+          { who: "A", nl: "Hoeveel?", say: "HOO-vayl", en: "How many?", rw: "Ni ingahe?" },
+          { who: "B", nl: "Twee, alstublieft.", say: "tway, ahl-stü-BLEEFT", en: "Two, please.", rw: "Kabiri, nyamuneka." },
+          { who: "A", nl: "Dat is vier euro.", say: "dat is veer EU-roh", en: "That is four euros.", rw: "Ni euro enye." },
+          { who: "B", nl: "Dank u wel.", say: "dahnk ü VEL", en: "Thank you.", rw: "Murakoze." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "Which number is this?", rw: "Uyu ni umubare uwuhe?" },
+        prompt: "acht",
+        choices: [
+          { en: "8", rw: "umunani" },
+          { en: "4", rw: "kane" },
+          { en: "3", rw: "gatatu" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Which number is this?", rw: "Uyu ni umubare uwuhe?" },
+        prompt: "tien",
+        choices: [
+          { en: "10", rw: "icumi" },
+          { en: "20", rw: "makumyabiri" },
+          { en: "2", rw: "kabiri" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Which number is this?", rw: "Uyu ni umubare uwuhe?" },
+        prompt: "honderd",
+        choices: [
+          { en: "100", rw: "ijana" },
+          { en: "10", rw: "icumi" },
+          { en: "12", rw: "cumi na kabiri" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "How do you say five when you count?", rw: "Uvuga ute gatanu iyo ubara?" },
+        choices: [
+          { nl: "vijf" },
+          { nl: "vier" },
+          { nl: "zes" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "time",
+    number: 4,
+    nl: "Dagen, maanden en tijd",
+    en: "Days, months and time",
+    rw: "Iminsi, amezi n’igihe",
+    note: {
+      en: "Days and months are not capitalized in Dutch: maandag, januari. Morgen means both “tomorrow” and “morning”. Tot morgen is “see you tomorrow”. In the morning is ’s ochtends. Spoken Kinyarwanda clock time starts at sunrise: 7:00 is saa moya, so 3:00 is saa cyenda, not saa tatu. Dutch says the clock hour directly: drie uur is 3:00. Add za mu gitondo, z’amanywa, or za nijoro when you need morning or night.",
+      rw: "Iminsi n’amezi mu kinyaholandi ntandikwa n’inyuguti nkuru: maandag, januari. Morgen bisobanura ejo hazaza no mu gitondo. Tot morgen ni tuzabonana ejo hazaza. Mu gitondo ni ’s ochtends. Mu Kinyarwanda, isaha y’umunwa itangira saa moya (7:00). 3:00 ni saa cyenda, si saa tatu. Mu kinyaholandi, drie uur ni 3:00. Ongeraho za mu gitondo, z’amanywa, cyangwa za nijoro iyo ukeneye gitondo cyangwa ijoro."
+    },
+    items: [
+      { group: { nl: "Dagen", en: "Days", rw: "Iminsi" }, nl: "maandag", say: "MAHN-dakh", en: "Monday", rw: "Kuwa mbere" },
+      { nl: "dinsdag", say: "DIN-sdakh", en: "Tuesday", rw: "Kuwa kabiri" },
+      { nl: "woensdag", say: "VOON-sdakh", en: "Wednesday", rw: "Kuwa gatatu" },
+      { nl: "donderdag", say: "DON-dur-dakh", en: "Thursday", rw: "Kuwa kane" },
+      { nl: "vrijdag", say: "VRAY-dakh", en: "Friday", rw: "Kuwa gatanu" },
+      { nl: "zaterdag", say: "ZAH-tur-dakh", en: "Saturday", rw: "Kuwa gatandatu" },
+      { nl: "zondag", say: "ZON-dakh", en: "Sunday", rw: "Ku cyumweru" },
+      { group: { nl: "Maanden", en: "Months", rw: "Amezi" }, nl: "januari", say: "yah-nü-AH-ree", en: "January", rw: "Mutarama" },
+      { nl: "februari", say: "fay-bru-AH-ree", en: "February", rw: "Gashyantare" },
+      { nl: "maart", say: "mahrt", en: "March", rw: "Werurwe" },
+      { nl: "april", say: "ah-PRIL", en: "April", rw: "Mata" },
+      { nl: "mei", say: "may", en: "May", rw: "Gicurasi" },
+      { nl: "juni", say: "YÜ-nee", en: "June", rw: "Kamena" },
+      { nl: "juli", say: "YÜ-lee", en: "July", rw: "Nyakanga" },
+      { nl: "augustus", say: "ow-KHÜS-tüs", en: "August", rw: "Kanama" },
+      { nl: "september", say: "sep-TEM-bur", en: "September", rw: "Nzeri" },
+      { nl: "oktober", say: "ok-TOH-bur", en: "October", rw: "Ukwakira" },
+      { nl: "november", say: "no-VEM-bur", en: "November", rw: "Ugushyingo" },
+      { nl: "december", say: "day-SEM-bur", en: "December", rw: "Ukuboza" },
+      { group: { nl: "Tijd", en: "Time", rw: "Igihe" }, nl: "Hoe laat is het?", say: "hoo laht is hut", en: "What time is it?", rw: "Ni saa zingahe?" },
+      { nl: "Het is drie uur", say: "hut is dree uur", en: "It is three o’clock (3:00)", rw: "Ni saa cyenda (3:00)" },
+      { nl: "Welke dag is het vandaag?", say: "VEL-kuh dakh is hut vahn-DAKH", en: "What day is it today?", rw: "Uyu munsi ni uwuhe?" },
+      { nl: "vandaag", say: "vahn-DAKH", en: "today", rw: "uyu munsi" },
+      { nl: "morgen", say: "MOR-khun", en: "tomorrow (also: morning)", rw: "ejo hazaza (nanone: mu gitondo)" },
+      { nl: "gisteren", say: "KHIS-tuh-run", en: "yesterday", rw: "ejo hashize" },
+      { nl: "nu", say: "nü", en: "now", rw: "ubu" },
+      { nl: "’s ochtends", say: "s OKH-tunts", en: "in the morning", rw: "mu gitondo" },
+      { nl: "’s avonds", say: "s AH-vunts", en: "in the evening", rw: "nimugoroba" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "Welke dag?", en: "Which day?", rw: "Uyu munsi ni uwuhe?" },
+        lines: [
+          { who: "A", nl: "Welke dag is het vandaag?", say: "VEL-kuh dakh is hut vahn-DAKH", en: "What day is it today?", rw: "Uyu munsi ni uwuhe?" },
+          { who: "B", nl: "Het is maandag.", say: "hut is MAHN-dakh", en: "It is Monday.", rw: "Ni Kuwa mbere." },
+          { who: "A", nl: "Hoe laat is het?", say: "hoo laht is hut", en: "What time is it?", rw: "Ni saa zingahe?" },
+          { who: "B", nl: "Het is drie uur.", say: "hut is dree uur", en: "It is 3:00.", rw: "Ni saa cyenda (3:00)." },
+          { who: "A", nl: "Tot morgen!", say: "tot MOR-khun", en: "See you tomorrow!", rw: "Tuzabonana ejo hazaza!" }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "Which day is this?", rw: "Uyu ni uwuhe munsi?" },
+        prompt: "maandag",
+        choices: [
+          { en: "Monday", rw: "Kuwa mbere" },
+          { en: "Sunday", rw: "Ku cyumweru" },
+          { en: "Friday", rw: "Kuwa gatanu" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Which month is this?", rw: "Uku ni ukuhe kwezi?" },
+        prompt: "januari",
+        choices: [
+          { en: "January", rw: "Mutarama" },
+          { en: "June", rw: "Kamena" },
+          { en: "July", rw: "Nyakanga" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does Tot morgen mean?", rw: "Tot morgen bisobanura iki?" },
+        prompt: "Tot morgen!",
+        choices: [
+          { en: "See you tomorrow", rw: "Tuzabonana ejo hazaza" },
+          { en: "Good morning", rw: "Mwaramutse" },
+          { en: "Today", rw: "Uyu munsi" }
+        ],
+        answer: 0
+      },
+      {
+        ask: {
+          en: "Dutch drie uur is 3:00. Which spoken Kinyarwanda hour is also 3:00?",
+          rw: "Drie uur ni 3:00. Ni iyihe saa y’umunwa ihuye na 3:00?"
+        },
+        choices: [
+          { rw: "saa cyenda", en: "3:00" },
+          { rw: "saa tatu", en: "9:00" },
+          { rw: "saa moya", en: "7:00" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "food",
+    number: 5,
+    nl: "Eten en drinken",
+    en: "Food and drink",
+    rw: "Ibiryo n’ibinyobwa",
+    note: {
+      en: "Every Dutch noun is de or het. Learn the article with the word: de koffie, het water. You cannot guess it from English. To order, say Ik wil graag… When you mean one of something, the little word een sounds like un, not like the number een. Geen replaces een in a negative sentence: Ik eet geen vlees. Byeri here is beer. Inzoga is the wider word for alcohol or traditional beer.",
+      rw: "Izina ryose mu kinyaholandi rifite de cyangwa het. Wigana ijambo hamwe n’iryo tangiriro: de koffie, het water. Iyo usaba, vuga Ik wil graag… Een isobanura kimwe, kandi ivugwa un, si umubare een. Geen ikoreshwa mu nteruro mbi: Ik eet geen vlees. Byeri ni inzoga y’ubwoko bwa byeri. Inzoga ni ijambo rinini, risobanura inzoga rusange."
+    },
+    items: [
+      { nl: "de koffie", say: "duh KOF-fee", en: "the coffee", rw: "ikawa" },
+      { nl: "de thee", say: "duh TAY", en: "the tea", rw: "icyayi" },
+      { nl: "het water", say: "hut VAH-tur", en: "the water", rw: "amazi" },
+      { nl: "de melk", say: "duh melk", en: "the milk", rw: "amata" },
+      { nl: "het bier", say: "hut beer", en: "the beer", rw: "byeri" },
+      { nl: "het brood", say: "hut broht", en: "the bread", rw: "umugati" },
+      { nl: "de kaas", say: "duh kahs", en: "the cheese", rw: "iforomaji" },
+      { nl: "de soep", say: "duh soop", en: "the soup", rw: "isupu" },
+      { nl: "het vlees", say: "hut vlays", en: "the meat", rw: "inyama" },
+      { nl: "de vis", say: "duh vis", en: "the fish", rw: "ifi" },
+      { nl: "de groente", say: "duh KHRUN-tuh", en: "the vegetables", rw: "imboga" },
+      { nl: "het fruit", say: "hut frooyt", en: "the fruit", rw: "imbuto" },
+      { nl: "Ik wil graag…", speak: "Ik wil graag een koffie", say: "ik vil KHRAHKH", en: "I would like…", rw: "Ndashaka…" },
+      { nl: "Mag ik de menukaart?", say: "makh ik duh MAY-nü-kahrt", en: "May I have the menu?", rw: "Menyu, nyamuneka" },
+      { nl: "De rekening, alstublieft", say: "duh RAY-kuh-ning, ahl-stü-BLEEFT", en: "The bill, please", rw: "Fagitire, nyamuneka" },
+      { nl: "Eet smakelijk", say: "ayt SMAH-kuh-luk", en: "Enjoy your meal", rw: "Muryoherwe" },
+      { nl: "Ik eet geen vlees", say: "ik ayt khayn vlays", en: "I don’t eat meat", rw: "Sindya inyama" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "In een café", en: "In a café", rw: "Mu kafé" },
+        lines: [
+          { who: "A", nl: "Goedemiddag. Ik wil graag een koffie.", say: "KHOO-duh-MI-dakh. ik vil KHRAHKH un KOF-fee", en: "Good afternoon. I would like a coffee.", rw: "Mwiriwe. Ndashaka ikawa." },
+          { who: "B", nl: "Groot of klein?", say: "khroht of klayn", en: "Large or small?", rw: "Nini cyangwa nto?" },
+          { who: "A", nl: "Klein, alstublieft. En een brood.", say: "klayn, ahl-stü-BLEEFT. en un broht", en: "Small, please. And a bread.", rw: "Nto, nyamuneka. Ndashaka n’umugati." },
+          { who: "B", nl: "Alstublieft. Eet smakelijk.", say: "ahl-stü-BLEEFT. ayt SMAH-kuh-luk", en: "Here you are. Enjoy your meal.", rw: "Nyamuneka. Muryoherwe." },
+          { who: "A", nl: "De rekening, alstublieft.", say: "duh RAY-kuh-ning, ahl-stü-BLEEFT", en: "The bill, please.", rw: "Fagitire, nyamuneka." },
+          { who: "B", nl: "Dat is drie euro vijftig.", say: "dat is dree EU-roh VAYF-tikh", en: "That is three euros fifty.", rw: "Ni euro eshatu na santime mirongo itanu." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What is this?", rw: "Iki ni iki?" },
+        prompt: "het water",
+        choices: [
+          { en: "the water", rw: "amazi" },
+          { en: "the milk", rw: "amata" },
+          { en: "the tea", rw: "icyayi" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What are you asking for?", rw: "Usaba iki?" },
+        prompt: "De rekening, alstublieft",
+        choices: [
+          { en: "The bill, please", rw: "Fagitire, nyamuneka" },
+          { en: "The menu, please", rw: "Menyu, nyamuneka" },
+          { en: "A glass of milk", rw: "Ikirahure cy’amata" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "Ik eet geen vlees",
+        choices: [
+          { en: "I don’t eat meat", rw: "Sindya inyama" },
+          { en: "I would like meat", rw: "Ndashaka inyama" },
+          { en: "The food is good", rw: "Ibiryo ni byiza" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Which article goes with water?", rw: "Ni irihe tangiriro rijyana na water?" },
+        choices: [
+          { nl: "het water" },
+          { nl: "de water" },
+          { nl: "een water" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "directions",
+    number: 6,
+    nl: "De weg vragen",
+    en: "Directions",
+    rw: "Kubaza inzira",
+    note: {
+      en: "Waar is…? means “Where is…?”. Links is left, rechts is right, rechtdoor is straight ahead. Linksaf and rechtsaf tell someone to turn. Naar means “to” a place: naar het station. The ch in rechts is the same throaty sound as g.",
+      rw: "Waar is…? bisobanura biri he. Links ni ibumoso, rechts ni iburyo, rechtdoor ni imbere. Linksaf na rechtsaf bisaba guhita. Naar bisobanura kujya kuri: naar het station. Ch muri rechts ni iryo jwi ryo mu muhogo, nka g."
+    },
+    items: [
+      { nl: "Waar is…?", speak: "Waar is het station?", say: "vahr is", en: "Where is…?", rw: "Ni hehe …?" },
+      { nl: "links", say: "links", en: "left", rw: "ibumoso" },
+      { nl: "rechts", say: "rekhts", en: "right", rw: "iburyo" },
+      { nl: "rechtdoor", say: "REKHT-dohr", en: "straight ahead", rw: "komeza imbere" },
+      { nl: "linksaf", say: "LINKS-ahf", en: "turn left", rw: "kata ibumoso" },
+      { nl: "rechtsaf", say: "REKHTS-ahf", en: "turn right", rw: "kata iburyo" },
+      { nl: "hier", say: "heer", en: "here", rw: "hano" },
+      { nl: "daar", say: "dahr", en: "there", rw: "hariya" },
+      { nl: "dichtbij", say: "DIKHT-bay", en: "nearby", rw: "hafi" },
+      { nl: "ver", say: "vehr", en: "far", rw: "kure" },
+      { nl: "de straat", say: "duh straht", en: "the street", rw: "umuhanda" },
+      { nl: "het station", say: "hut stah-SHON", en: "the station", rw: "sitasiyo" },
+      { nl: "het toilet", say: "hut twa-LET", en: "the toilet", rw: "ubwiherero" },
+      { nl: "Kunt u mij helpen?", say: "kunt ü may HEL-pun", en: "Can you help me?", rw: "Ushobora kumfasha?" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "Naar het station", en: "To the station", rw: "Ku sitasiyo" },
+        lines: [
+          { who: "A", nl: "Pardon. Waar is het station?", say: "par-DON. vahr is hut stah-SHON", en: "Excuse me. Where is the station?", rw: "Mbabarira. Sitasiyo iri he?" },
+          { who: "B", nl: "Rechtdoor, en dan linksaf.", say: "REKHT-dohr, en dan LINKS-ahf", en: "Straight ahead, and then turn left.", rw: "Komeza imbere, hanyuma ukate ibumoso." },
+          { who: "A", nl: "Is het ver?", say: "is hut vehr", en: "Is it far?", rw: "Ni kure?" },
+          { who: "B", nl: "Nee, het is dichtbij.", say: "nay, hut is DIKHT-bay", en: "No, it is nearby.", rw: "Oya, biri hafi." },
+          { who: "A", nl: "Dank u wel.", say: "dahnk ü VEL", en: "Thank you.", rw: "Murakoze." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What does links mean?", rw: "Links bisobanura iki?" },
+        prompt: "links",
+        choices: [
+          { en: "left", rw: "ibumoso" },
+          { en: "right", rw: "iburyo" },
+          { en: "straight ahead", rw: "komeza imbere" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "rechtdoor",
+        choices: [
+          { en: "straight ahead", rw: "komeza imbere" },
+          { en: "turn left", rw: "kata ibumoso" },
+          { en: "far", rw: "kure" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What is het toilet?", rw: "Het toilet ni iki?" },
+        prompt: "het toilet",
+        choices: [
+          { en: "the toilet", rw: "ubwiherero" },
+          { en: "the street", rw: "umuhanda" },
+          { en: "the station", rw: "sitasiyo" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does dichtbij mean?", rw: "Dichtbij bisobanura iki?" },
+        prompt: "dichtbij",
+        choices: [
+          { en: "nearby", rw: "hafi" },
+          { en: "far", rw: "kure" },
+          { en: "here", rw: "hano" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "shopping",
+    number: 7,
+    nl: "Winkelen",
+    en: "Shopping",
+    rw: "Kugura",
+    note: {
+      en: "Prices use a comma: €3,50 is said drie euro vijftig. Dit is “this” for a het-word, or for a thing you point at. Deze is “this” for a de-word, so deze jas because jas uses de. Die is “that” for a de-word. Hoeveel kost dit? is the usual price question. Pinnen means paying by debit card.",
+      rw: "Igiciro gikoresha akabago: €3,50 bivugwa drie euro vijftig. Dit ni “iki” ku mazina ya het. Deze ni “iki” ku mazina ya de, niyo mpamvu havugwa deze jas. Die ni “icyo” ku mazina ya de. Hoeveel kost dit? ni uburyo busanzwe bwo kubaza igiciro. Pinnen ni kwishyura na karita ya banki."
+    },
+    items: [
+      { nl: "Hoeveel kost dit?", say: "HOO-vayl kost dit", en: "How much is this?", rw: "Igura angahe?" },
+      { nl: "Dat is te duur", say: "dat is tuh duur", en: "That is too expensive", rw: "Irahenze cyane" },
+      { nl: "duur", say: "duur", en: "expensive", rw: "gihenze" },
+      { nl: "goedkoop", say: "KHOOT-kohp", en: "cheap", rw: "gihendutse" },
+      { nl: "groot", say: "khroht", en: "big", rw: "kinini" },
+      { nl: "klein", say: "klayn", en: "small", rw: "gito" },
+      { nl: "de jas", say: "duh yahs", en: "the coat", rw: "ikoti" },
+      { nl: "de maat", say: "duh maht", en: "the size", rw: "igipimo" },
+      { nl: "Heeft u dit in mijn maat?", say: "hayft ü dit in mayn maht", en: "Do you have this in my size?", rw: "Mwaba muyifite mu bipimo byanjye?" },
+      { nl: "Ik zoek…", speak: "Ik zoek een jas", say: "ik zook", en: "I’m looking for…", rw: "Ndashaka…" },
+      { nl: "Ik neem deze", say: "ik naym DAY-zuh", en: "I’ll take this one", rw: "Ndabitwara" },
+      { nl: "contant", say: "kon-TAHNT", en: "cash", rw: "amafaranga cash" },
+      { nl: "pinnen", say: "PIN-un", en: "to pay by debit card", rw: "kwishyura na karita" },
+      { nl: "de kassa", say: "duh KAH-sah", en: "the checkout", rw: "kesi" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "In de winkel", en: "In the shop", rw: "Mu iduka" },
+        lines: [
+          { who: "A", nl: "Hoeveel kost deze jas?", say: "HOO-vayl kost DAY-zuh yahs", en: "How much is this coat?", rw: "Iki koti kigura angahe?" },
+          { who: "B", nl: "Die kost vijfentwintig euro.", say: "dee kost VAYF-un-TVIN-tikh EU-roh", en: "That one costs twenty-five euros.", rw: "Ni euro makumyabiri na gatanu." },
+          { who: "A", nl: "Dat is te duur.", say: "dat is tuh duur", en: "That is too expensive.", rw: "Irahenze cyane." },
+          { who: "B", nl: "Deze is twintig euro.", say: "DAY-zuh is TVIN-tikh EU-roh", en: "This one is twenty euros.", rw: "Iki ni euro makumyabiri." },
+          { who: "A", nl: "Ik neem deze. Kan ik pinnen?", say: "ik naym DAY-zuh. kan ik PIN-un", en: "I’ll take this one. Can I pay by card?", rw: "Ndabitwara. Nshobora kwishyura na karita?" },
+          { who: "B", nl: "Ja, bij de kassa.", say: "yah, bay duh KAH-sah", en: "Yes, at the checkout.", rw: "Yego, kuri kesi." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What are you asking?", rw: "Urazi kubaza iki?" },
+        prompt: "Hoeveel kost dit?",
+        choices: [
+          { en: "How much is this?", rw: "Igura angahe?" },
+          { en: "Where is this?", rw: "Iki kiri he?" },
+          { en: "I’ll take this", rw: "Ndabitwara" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "Dat is te duur",
+        choices: [
+          { en: "That is too expensive", rw: "Irahenze cyane" },
+          { en: "That is cheap", rw: "Gihendutse" },
+          { en: "I’ll pay by card", rw: "Nzishyura na karita" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does klein mean?", rw: "Klein bisobanura iki?" },
+        prompt: "klein",
+        choices: [
+          { en: "small", rw: "gito" },
+          { en: "big", rw: "kinini" },
+          { en: "cheap", rw: "gihendutse" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "How is €3,50 written and said in Dutch?", rw: "€3,50 ivugwa ite mu kinyaholandi?" },
+        choices: [
+          { nl: "drie euro vijftig", en: "with a comma: €3,50" },
+          { nl: "drie dollar vijftig", en: "dollars, not euros" },
+          { nl: "vijf euro dertig", en: "a different price" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "travel",
+    number: 8,
+    nl: "Reizen",
+    en: "Travel",
+    rw: "Ingendo",
+    note: {
+      en: "On signs you will see vertrek (departure) and aankomst (arrival). A platform is a perron. Een enkeltje is a one-way ticket. Een retour is a return ticket. Ask Hoe laat vertrekt de trein? for the departure time. The little word een (“a”) sounds like un, not like the number een (AYN). Passenger trains are rare in Rwanda; the Dutch words are for travel in the Netherlands and Belgium. 9:00 in Dutch is negen uur, which is saa tatu in spoken Kinyarwanda.",
+      rw: "Ku bibaho usanga vertrek (kugenda) na aankomst (kugera). Perron ni aho gari ihagarara. Een enkeltje ni itike y’urugendo rumwe. Een retour ni itike yo gusubira. Baza Hoe laat vertrekt de trein? kugira ngo umenye isaha igenda. Een isobanura “imwe”, ivugwa un, si umubare een. Gari ya moshi idakoreshwa cyane mu Rwanda; aya magambo ni ayo mu Buholandi no mu Bubiligi. 9:00 mu kinyaholandi ni negen uur, ni saa tatu mu Kinyarwanda cyo mu munwa."
+    },
+    items: [
+      { nl: "de trein", say: "duh trayn", en: "the train", rw: "gari ya moshi" },
+      { nl: "de bus", say: "duh büs", en: "the bus", rw: "bisi" },
+      { nl: "het kaartje", say: "hut KAR-tyuh", en: "the ticket", rw: "itike" },
+      { nl: "het station", say: "hut stah-SHON", en: "the station", rw: "sitasiyo" },
+      { nl: "de luchthaven", say: "duh LÜKHT-hah-vun", en: "the airport", rw: "ikibuga cy’indege" },
+      { nl: "het perron", say: "hut peh-RON", en: "the platform", rw: "peroni" },
+      { nl: "een enkeltje", say: "un ENG-kul-tyuh", en: "a one-way ticket", rw: "itike y’urugendo rumwe" },
+      { nl: "een retour", say: "un ruh-TOOR", en: "a return ticket", rw: "itike y’urugendo n’isubiriro" },
+      { nl: "Waar is het station?", say: "vahr is hut stah-SHON", en: "Where is the station?", rw: "Sitasiyo iri he?" },
+      { nl: "Hoe laat vertrekt de trein?", say: "hoo laht vur-TREKT duh trayn", en: "What time does the train leave?", rw: "Gari ya moshi igenda saa zingahe?" },
+      { nl: "Ik wil een kaartje naar Utrecht", say: "ik vil un KAR-tyuh nahr Ü-trekht", en: "I want a ticket to Utrecht", rw: "Ndashaka itike yerekeza Utrecht" },
+      { nl: "vertrek", say: "vur-TREK", en: "departure", rw: "kugenda" },
+      { nl: "aankomst", say: "AHN-komst", en: "arrival", rw: "kugera" },
+      { nl: "vertraging", say: "vur-TRAH-khing", en: "delay", rw: "gutinda" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "Op het station", en: "At the station", rw: "Ku sitasiyo" },
+        lines: [
+          { who: "A", nl: "Goedemorgen. Een kaartje naar Utrecht, alstublieft.", say: "KHOO-duh-MOR-khun. un KAR-tyuh nahr Ü-trekht, ahl-stü-BLEEFT", en: "Good morning. A ticket to Utrecht, please.", rw: "Mwaramutse. Itike yerekeza Utrecht, nyamuneka." },
+          { who: "B", nl: "Enkel of retour?", say: "ENG-kul of ruh-TOOR", en: "One way or return?", rw: "Urugendo rumwe cyangwa gusubira?" },
+          { who: "A", nl: "Een enkeltje. Hoe laat vertrekt de trein?", say: "un ENG-kul-tyuh. hoo laht vur-TREKT duh trayn", en: "A one-way ticket. What time does the train leave?", rw: "Itike y’urugendo rumwe. Gari ya moshi igenda saa zingahe?" },
+          { who: "B", nl: "Om negen uur, perron drie.", say: "om NAY-khun uur, peh-RON dree", en: "At 9:00, platform three.", rw: "Saa tatu (9:00), peroni ya gatatu." },
+          { who: "A", nl: "Dank u wel.", say: "dahnk ü VEL", en: "Thank you.", rw: "Murakoze." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What is de trein?", rw: "De trein ni iki?" },
+        prompt: "de trein",
+        choices: [
+          { en: "the train", rw: "gari ya moshi" },
+          { en: "the bus", rw: "bisi" },
+          { en: "the ticket", rw: "itike" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What is het kaartje?", rw: "Het kaartje ni iki?" },
+        prompt: "het kaartje",
+        choices: [
+          { en: "the ticket", rw: "itike" },
+          { en: "the platform", rw: "peroni" },
+          { en: "the airport", rw: "ikibuga cy’indege" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What is de luchthaven?", rw: "De luchthaven ni iki?" },
+        prompt: "de luchthaven",
+        choices: [
+          { en: "the airport", rw: "ikibuga cy’indege" },
+          { en: "the station", rw: "sitasiyo" },
+          { en: "the bus", rw: "bisi" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does this question ask?", rw: "Iki kibazo kibaza iki?" },
+        prompt: "Hoe laat vertrekt de trein?",
+        choices: [
+          { en: "What time the train leaves", rw: "Isaha gari igenda" },
+          { en: "Where the station is", rw: "Aho sitasiyo iri" },
+          { en: "How much the ticket costs", rw: "Igiciro cy’itike" }
+        ],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: "conversation",
+    number: 9,
+    nl: "Een gesprek",
+    en: "Basic conversation",
+    rw: "Ikiganiro",
+    note: {
+      en: "In a statement the verb is in second place: Ik ben student. In a yes-or-no question the verb moves first: Ben je student? Kunnen means “can”. Kunt u…? is the polite request. Jobs and roles leave out the article: Ik ben student, not Ik ben een student. Wat doe je? often asks what someone does for work, and it can also mean “what are you doing?”.",
+      rw: "Mu nteruro, igikorwa kiba ku mwanya wa kabiri: Ik ben student. Mu kibazo gisubizwa na yego cyangwa oya, igikorwa kiba imbere: Ben je student? Kunnen bisobanura gushobora. Kunt u…? ni uburyo bw’ikinyabupfura bwo gusaba. Umurimo ntugira tangiriro: Ik ben student, si Ik ben een student. Wat doe je? akenshi babaza umurimo, kandi ishobora no kuba “ukora iki?”."
+    },
+    items: [
+      { nl: "Hoe gaat het met je?", say: "hoo KHAHT hut met yuh", en: "How are you? (informal)", rw: "Amakuru yawe?" },
+      { nl: "Goed, dank je", say: "khoot, dahnk yuh", en: "Fine, thank you", rw: "Ni meza, urakoze" },
+      { nl: "En met jou?", say: "en met yow", en: "And you? (informal)", rw: "Nawe se?" },
+      { nl: "Wat doe je?", say: "vat doo yuh", en: "What do you do?", rw: "Ukora iki?" },
+      { nl: "Ik ben student", say: "ik ben stü-DENT", en: "I am a student", rw: "Ndi umunyeshuri" },
+      { nl: "Waar werk je?", say: "vahr verk yuh", en: "Where do you work?", rw: "Ukora he?" },
+      { nl: "Kunt u mij helpen?", say: "kunt ü may HEL-pun", en: "Can you help me?", rw: "Ushobora kumfasha?" },
+      { nl: "Ik ben de weg kwijt", say: "ik ben duh vekh kvayt", en: "I am lost", rw: "Nazimiye" },
+      { nl: "Ik weet het niet", say: "ik vayt hut neet", en: "I don’t know", rw: "Simbizi" },
+      { nl: "Geen probleem", say: "khayn pro-BLAYM", en: "No problem", rw: "Nta kibazo" },
+      { nl: "Natuurlijk", say: "nah-TÜÜR-luk", en: "Of course", rw: "Yego rwose" },
+      { nl: "Tot morgen", say: "tot MOR-khun", en: "See you tomorrow", rw: "Tuzabonana ejo hazaza" },
+      { nl: "Hoe zeg je dat in het Nederlands?", say: "hoo zekh yuh dat in hut NAY-dur-lahnts", en: "How do you say that in Dutch?", rw: "Ubivuga ute mu Kinyaholandi?" },
+      { nl: "Mag ik iets vragen?", say: "makh ik eets VRAH-khun", en: "May I ask something?", rw: "Nshobora kukubaza?" },
+      { nl: "Pardon, ik spreek niet zo goed Nederlands", say: "par-DON, ik sprayk neet zoh KHOOT NAY-dur-lahnts", en: "Sorry, I don’t speak Dutch very well", rw: "Mbabarira, simvuga Ikinyaholandi neza" }
+    ],
+    dialogues: [
+      {
+        title: { nl: "Een praatje", en: "Small talk", rw: "Ikiganiro gito" },
+        lines: [
+          { who: "A", nl: "Hallo! Hoe gaat het met je?", say: "HAH-loh. hoo KHAHT hut met yuh", en: "Hello! How are you?", rw: "Muraho! Amakuru yawe?" },
+          { who: "B", nl: "Goed, dank je. En met jou?", say: "khoot, dahnk yuh. en met yow", en: "Fine, thank you. And you?", rw: "Ni meza, urakoze. Nawe se?" },
+          { who: "A", nl: "Ook goed. Wat doe je?", say: "ohk khoot. vat doo yuh", en: "Fine too. What do you do?", rw: "Ni meza na njye. Ukora iki?" },
+          { who: "B", nl: "Ik ben student. Waar werk je?", say: "ik ben stü-DENT. vahr verk yuh", en: "I am a student. Where do you work?", rw: "Ndi umunyeshuri. Ukora he?" },
+          { who: "A", nl: "Ik werk in Utrecht. Tot morgen!", say: "ik verk in Ü-trekht. tot MOR-khun", en: "I work in Utrecht. See you tomorrow!", rw: "Nkora i Utrecht. Tuzabonana ejo hazaza!" },
+          { who: "B", nl: "Tot morgen!", say: "tot MOR-khun", en: "See you tomorrow!", rw: "Tuzabonana ejo hazaza!" }
+        ]
+      },
+      {
+        title: { nl: "De weg kwijt", en: "Lost", rw: "Nazimiye" },
+        lines: [
+          { who: "A", nl: "Pardon. Kunt u mij helpen? Ik ben de weg kwijt.", say: "par-DON. kunt ü may HEL-pun. ik ben duh vekh kvayt", en: "Excuse me. Can you help me? I am lost.", rw: "Mbabarira. Ushobora kumfasha? Nazimiye." },
+          { who: "B", nl: "Natuurlijk. Waar wilt u naartoe?", say: "nah-TÜÜR-luk. vahr vilt ü nahr-TOO", en: "Of course. Where do you want to go?", rw: "Yego rwose. Urashaka kujya he?" },
+          { who: "A", nl: "Naar het station.", say: "nahr hut stah-SHON", en: "To the station.", rw: "Ku sitasiyo." },
+          { who: "B", nl: "Rechtdoor, en dan rechtsaf.", say: "REKHT-dohr, en dan REKHTS-ahf", en: "Straight ahead, and then turn right.", rw: "Komeza imbere, hanyuma ukate iburyo." },
+          { who: "A", nl: "Dank u wel.", say: "dahnk ü VEL", en: "Thank you.", rw: "Murakoze." },
+          { who: "B", nl: "Graag gedaan.", say: "KHRAHKH khuh-DAHN", en: "You’re welcome.", rw: "Nta kibazo." }
+        ]
+      }
+    ],
+    quiz: [
+      {
+        ask: { en: "What does this mean?", rw: "Ibi bisobanura iki?" },
+        prompt: "Ik ben de weg kwijt",
+        choices: [
+          { en: "I am lost", rw: "Nazimiye" },
+          { en: "I am a student", rw: "Ndi umunyeshuri" },
+          { en: "See you tomorrow", rw: "Tuzabonana ejo hazaza" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Which Dutch sentence matches Simbizi?", rw: "Ni irihe jambo rihuye na Simbizi?" },
+        choices: [
+          { nl: "Ik weet het niet" },
+          { nl: "Geen probleem" },
+          { nl: "Tot morgen" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "Why does the verb come first in Ben je student?", rw: "Kuki igikorwa kiba imbere muri Ben je student?" },
+        choices: [
+          { en: "It is a yes-or-no question", rw: "Ni ikibazo cya yego cyangwa oya" },
+          { en: "It is an ordinary statement", rw: "Ni interuro isanzwe" },
+          { en: "Student is a plural noun", rw: "Student ni izina ry’ubwinshi" }
+        ],
+        answer: 0
+      },
+      {
+        ask: { en: "What does Tot morgen mean?", rw: "Tot morgen bisobanura iki?" },
+        prompt: "Tot morgen",
+        choices: [
+          { en: "See you tomorrow", rw: "Tuzabonana ejo hazaza" },
+          { en: "Good night", rw: "Muramuke" },
+          { en: "No problem", rw: "Nta kibazo" }
+        ],
+        answer: 0
+      }
+    ]
+  }
+];
+
+  </script>
+  <script>
+(function () {
+  var KEY = "naast-elkaar-progress-v1";
+  var PASS = 0.75;
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function lessons() {
+    return window.LESSONS || [];
+  }
+
+  function lessonById(id) {
+    return lessons().filter(function (lesson) { return lesson.id === id; })[0] || null;
+  }
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (!data || typeof data !== "object" || !data.lessons) return { lessons: {} };
+      return data;
+    } catch (err) {
+      return { lessons: {} };
+    }
+  }
+
+  function saveProgress(data) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (err) {
+      /* Private mode can block storage. The quiz still grades. */
+    }
+  }
+
+  function record(id) {
+    return loadProgress().lessons[id] || null;
+  }
+
+  function passedCount() {
+    return lessons().filter(function (lesson) {
+      var rec = record(lesson.id);
+      return rec && rec.passed;
+    }).length;
+  }
+
+  function statusLabel(lesson) {
+    var rec = record(lesson.id);
+    var total = lesson.quiz.length;
+    if (!rec || (!rec.seen && !rec.best)) return "Not started";
+    if (rec.passed) return "Checked · " + rec.best + "/" + total;
+    if (rec.best) return "Quiz " + rec.best + "/" + total;
+    return "Opened";
+  }
+
+  function speechText(item) {
+    return item.speak || item.nl;
+  }
+
+  function speak(text, button) {
+    var status = document.getElementById("speak-status");
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+      if (status) status.textContent = "Speech is not available in this browser. Read the pronunciation hint aloud.";
+      return;
+    }
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "nl-NL";
+    utterance.rate = 0.92;
+    var voices = window.speechSynthesis.getVoices();
+    var dutch = voices.filter(function (voice) {
+      return voice.lang && voice.lang.toLowerCase().replace("_", "-").indexOf("nl") === 0;
+    })[0];
+    if (dutch) utterance.voice = dutch;
+    else if (voices.length && status) {
+      status.textContent = "No Dutch voice is installed. The browser may use another voice. The hint is there if it sounds wrong.";
+    }
+    utterance.onend = function () {
+      if (button) button.setAttribute("aria-pressed", "false");
+    };
+    utterance.onerror = function () {
+      if (button) button.setAttribute("aria-pressed", "false");
+      if (status) status.textContent = "The voice could not speak just then. Read the pronunciation hint aloud.";
+    };
+    document.querySelectorAll(".speak[aria-pressed='true']").forEach(function (other) {
+      other.setAttribute("aria-pressed", "false");
+    });
+    if (button) button.setAttribute("aria-pressed", "true");
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakerButton(text) {
+    return (
+      '<button class="speak" type="button" data-speak="' + esc(text) + '" aria-label="Say ' + esc(text) + ' in Dutch" aria-pressed="false">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm11.5 3a3.5 3.5 0 0 0-2-3.15v6.3A3.5 3.5 0 0 0 14.5 12zM14 4.23v2.06a6 6 0 0 1 0 11.42v2.06a8 8 0 0 0 0-15.54z"/></svg>' +
+      "</button>"
+    );
+  }
+
+  function shell(title, body) {
+    var done = passedCount();
+    var total = lessons().length;
+    document.title = title;
+    document.getElementById("app").innerHTML =
+      '<header class="top"><div class="wrap top-inner">' +
+        '<a class="brand" href="#/">' +
+          '<span class="brand-nl">Naast elkaar</span>' +
+          '<span class="brand-sub">Dutch · English · Kinyarwanda</span>' +
+        "</a>" +
+        '<p class="score-pill">' + done + " / " + total + " checked</p>" +
+      "</div></header>" +
+      '<main class="wrap">' + body + "</main>";
+  }
+
+  function renderHome() {
+    var done = passedCount();
+    var total = lessons().length;
+    var width = total ? Math.round((done / total) * 100) : 0;
+    var cards = lessons().map(function (lesson, index) {
+      var rec = record(lesson.id);
+      var num = String(index + 1).padStart(2, "0");
+      return (
+        '<li><a class="card' + (rec && rec.passed ? " passed" : "") + '" href="#/lesson/' + lesson.id + '">' +
+          '<span class="num">' + num + "</span>" +
+          '<span class="card-title"><span class="nl" lang="nl">' + esc(lesson.nl) + "</span>" +
+          '<span class="sub"><span lang="en">' + esc(lesson.en) + "</span> · <span lang=\"rw\">" + esc(lesson.rw) + "</span></span></span>" +
+          '<span class="meta">' + lesson.items.length + " phrases · " + esc(statusLabel(lesson)) + "</span>" +
+        "</a></li>"
+      );
+    }).join("");
+
+    shell("Naast elkaar — Dutch, English, Kinyarwanda",
+      '<section class="hero">' +
+        "<h1>Spoken Dutch, three columns wide.</h1>" +
+        '<p class="lede" lang="en">Nine short lessons for someone who speaks English and Kinyarwanda. Every phrase sits in Dutch, English, and Kinyarwanda, with a pronunciation hint and a button that speaks the Dutch.</p>' +
+        '<p class="lede" lang="rw">Amasomo icyenda y’ikinyaholandi cyo kuvuga, ku bavuga icyongereza n’ikinyarwanda. Interuro zose ziri mu kinyaholandi, mu cyongereza no mu kinyarwanda.</p>' +
+        '<div class="bar" role="progressbar" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-label="Lessons checked"><span style="width:' + width + '%"></span></div>' +
+        '<p class="progress-copy">' + done + " of " + total + " lessons checked on this device. A lesson counts when the quiz is at least three out of four.</p>" +
+      "</section>" +
+      '<ol class="lesson-list" id="lesson-list">' + cards + "</ol>" +
+      '<details class="key">' +
+        "<summary>How the pronunciation hints work</summary>" +
+        "<ul>" +
+          "<li><strong>kh</strong> — Dutch g and ch. A scrape in the throat, like ch in Scottish loch.</li>" +
+          "<li><strong>ü</strong> — say ee with rounded lips. This is Dutch u and uu.</li>" +
+          "<li><strong>eu</strong> — a rounded uh, close to French peu. You hear it in euro.</li>" +
+          "<li><strong>ay</strong> — Dutch ij and ei, close to ay in English say.</li>" +
+          "<li><strong>ah</strong> — a long a, as in father. <strong>uh</strong> is the short neutral vowel.</li>" +
+          "<li>The speaker button uses the browser voice for <strong>nl-NL</strong>. If that voice is missing, read the hint.</li>" +
+        "</ul>" +
+      "</details>" +
+      '<p class="foot">Progress stays in this browser only. The Kinyarwanda lesson notes were written for this site and should be checked by a native speaker. Details are in the README.</p>'
+    );
+  }
+
+  function groupHeading(group) {
+    if (!group) return "";
+    return '<h3 class="group"><span lang="nl">' + esc(group.nl) + '</span> · <span lang="en">' + esc(group.en) + '</span> · <span lang="rw">' + esc(group.rw) + "</span></h3>";
+  }
+
+  function renderPhrases(lesson) {
+    var last = "";
+    var rows = lesson.items.map(function (item) {
+      var heading = "";
+      if (item.group && item.group.en !== last) {
+        heading = groupHeading(item.group);
+        last = item.group.en;
+      }
+      return heading +
+        '<article class="phrase">' +
+          '<p class="nl" lang="nl">' + esc(item.nl) + "</p>" +
+          '<p class="say">' + esc(item.say) + "</p>" +
+          '<p class="en" lang="en"><span class="lang-label">English</span>' + esc(item.en) + "</p>" +
+          '<p class="rw" lang="rw"><span class="lang-label">Kinyarwanda</span>' + esc(item.rw) + "</p>" +
+          speakerButton(speechText(item)) +
+        "</article>";
+    }).join("");
+    return (
+      '<section class="panel" id="phrases">' +
+        "<h2>Zinnen · Phrases · Amagambo n’interuro</h2>" +
+        '<div class="phrase-head" aria-hidden="true"><span>Dutch</span><span>Say</span><span>English</span><span>Kinyarwanda</span><span></span></div>' +
+        rows +
+        '<p class="speak-status" id="speak-status" aria-live="polite"></p>' +
+      "</section>"
+    );
+  }
+
+  function renderDialogues(lesson) {
+    var blocks = lesson.dialogues.map(function (dialogue) {
+      var lines = dialogue.lines.map(function (line) {
+        return (
+          '<div class="line">' +
+            '<p class="who">' + esc(line.who) + "</p>" +
+            "<div>" +
+              '<p class="nl" lang="nl">' + esc(line.nl) + "</p>" +
+              '<p class="say">' + esc(line.say) + "</p>" +
+              '<p class="en" lang="en">' + esc(line.en) + "</p>" +
+              '<p class="rw" lang="rw">' + esc(line.rw) + "</p>" +
+            "</div>" +
+            speakerButton(line.nl) +
+          "</div>"
+        );
+      }).join("");
+      return (
+        '<article class="dialogue">' +
+          "<h3>" + esc(dialogue.title.nl) + " · " + esc(dialogue.title.en) + " · " + esc(dialogue.title.rw) + "</h3>" +
+          lines +
+        "</article>"
+      );
+    }).join("");
+    return '<section class="panel"><h2>Gesprek · Dialogue · Ikiganiro</h2>' + blocks + "</section>";
+  }
+
+  function choiceText(choice) {
+    var parts = [];
+    if (choice.nl) parts.push('<strong lang="nl">' + esc(choice.nl) + "</strong>");
+    if (choice.en) parts.push('<span lang="en">' + esc(choice.en) + "</span>");
+    if (choice.rw) parts.push('<span lang="rw">' + esc(choice.rw) + "</span>");
+    return parts.join(" · ");
+  }
+
+  function orderedChoices(question, lessonId, index) {
+    var list = question.choices.map(function (choice, choiceIndex) {
+      return { choice: choice, index: choiceIndex };
+    });
+    var seed = 0;
+    var text = lessonId + ":" + index;
+    var i;
+    for (i = 0; i < text.length; i += 1) seed = (seed * 33 + text.charCodeAt(i)) >>> 0;
+    for (i = list.length - 1; i > 0; i -= 1) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      var swap = seed % (i + 1);
+      var held = list[i];
+      list[i] = list[swap];
+      list[swap] = held;
+    }
+    return list;
+  }
+
+  function quizHtml(lesson) {
+    var fields = lesson.quiz.map(function (question, index) {
+      var prompt = question.prompt ? '<p class="prompt" lang="nl">' + esc(question.prompt) + "</p>" : "";
+      var choices = orderedChoices(question, lesson.id, index).map(function (entry) {
+        return (
+          '<label class="choice"><input type="radio" name="q' + index + '" value="' + entry.index + '"><span>' +
+            choiceText(entry.choice) + "</span></label>"
+        );
+      }).join("");
+      return (
+        "<fieldset><legend><span lang=\"en\">" + esc(question.ask.en) + '</span><span lang="rw">' + esc(question.ask.rw) + "</span></legend>" +
+          prompt + choices + "</fieldset>"
+      );
+    }).join("");
+    return (
+      '<section class="panel" id="check"><h2>Even controleren · Check yourself · Ikizamini gito</h2>' +
+        '<form id="quiz" data-lesson="' + lesson.id + '" autocomplete="off">' +
+          fields +
+          '<div class="actions"><button class="btn primary" type="submit">Check answers</button><button class="btn ghost" type="button" id="retry">Try again</button></div>' +
+          '<p class="quiz-status" id="quiz-status" aria-live="polite"></p>' +
+        "</form></section>"
+    );
+  }
+
+  function pager(lesson) {
+    var list = lessons();
+    var index = list.indexOf(lesson);
+    var prev = index > 0 ? list[index - 1] : null;
+    var next = index < list.length - 1 ? list[index + 1] : null;
+    var prevHtml = prev
+      ? '<a class="prev" href="#/lesson/' + prev.id + '">← ' + esc(prev.nl) + "</a>"
+      : '<span class="prev">Start</span>';
+    var nextHtml = next
+      ? '<a class="next" href="#/lesson/' + next.id + '">' + esc(next.nl) + " →</a>"
+      : '<span class="next">End</span>';
+    return '<nav class="pager" aria-label="Lessons">' + prevHtml + '<a href="#/">All lessons</a>' + nextHtml + "</nav>";
+  }
+
+  function renderLesson(lesson) {
+    var data = loadProgress();
+    data.lessons[lesson.id] = data.lessons[lesson.id] || { best: 0, total: lesson.quiz.length, passed: false };
+    data.lessons[lesson.id].seen = true;
+    data.lessons[lesson.id].total = lesson.quiz.length;
+    saveProgress(data);
+
+    var speechNote = (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined")
+      ? "The round button speaks the Dutch with lang nl-NL."
+      : "This browser has no speech API. Use the pronunciation hint.";
+
+    shell(lesson.nl + " — Naast elkaar",
+      '<article class="lesson-head">' +
+        "<p class=\"kicker\">Lesson " + lesson.number + "</p>" +
+        '<h1 lang="nl">' + esc(lesson.nl) + "</h1>" +
+        '<p class="tri"><span lang="en">' + esc(lesson.en) + '</span> · <span lang="rw">' + esc(lesson.rw) + "</span></p>" +
+        '<p class="hint-key">kh = throaty g · ü = rounded ee · eu = rounded uh · ay = ij / ei</p>' +
+      "</article>" +
+      '<section class="note"><h2>Let op · Notice this · Ibi bitegereze</h2><div class="note-grid">' +
+        '<p lang="en"><span class="kicker">English</span>' + esc(lesson.note.en) + "</p>" +
+        '<p lang="rw"><span class="kicker">Kinyarwanda</span>' + esc(lesson.note.rw) + "</p>" +
+      "</div></section>" +
+      renderPhrases(lesson) +
+      renderDialogues(lesson) +
+      quizHtml(lesson) +
+      pager(lesson) +
+      '<p class="foot">' + speechNote + " Quiz progress is saved in this browser. " + lesson.items.length + " phrases in this lesson.</p>"
+    );
+  }
+
+  function renderMissing() {
+    shell("Missing lesson — Naast elkaar",
+      "<h1>That lesson is not in this book.</h1><p><a href=\"#/\">Back to the lessons</a></p>"
+    );
+  }
+
+  function needToPass(total) {
+    return Math.ceil(total * PASS);
+  }
+
+  function grade(form) {
+    var lesson = lessonById(form.getAttribute("data-lesson"));
+    if (!lesson) return;
+    var status = document.getElementById("quiz-status");
+    var picks = [];
+    for (var i = 0; i < lesson.quiz.length; i += 1) {
+      var chosen = form.querySelector('input[name="q' + i + '"]:checked');
+      if (!chosen) {
+        status.textContent = "Choose an answer for every question. Hitamo igisubizo kuri buri kibazo.";
+        return;
+      }
+      picks.push(Number(chosen.value));
+    }
+    var score = 0;
+    lesson.quiz.forEach(function (question, index) {
+      form.querySelectorAll('input[name="q' + index + '"]').forEach(function (input) {
+        var label = input.closest(".choice");
+        var value = Number(input.value);
+        label.classList.remove("right", "wrong");
+        if (value === question.answer) label.classList.add("right");
+        else if (value === picks[index]) label.classList.add("wrong");
+        input.disabled = true;
+      });
+      if (picks[index] === question.answer) score += 1;
+    });
+    var total = lesson.quiz.length;
+    var passed = score >= needToPass(total);
+    var data = loadProgress();
+    var prev = data.lessons[lesson.id] || { best: 0, passed: false };
+    data.lessons[lesson.id] = {
+      seen: true,
+      best: Math.max(prev.best || 0, score),
+      total: total,
+      passed: passed || !!prev.passed,
+      updated: new Date().toISOString()
+    };
+    saveProgress(data);
+    var pill = document.querySelector(".score-pill");
+    if (pill) pill.textContent = passedCount() + " / " + lessons().length + " checked";
+    status.textContent = passed
+      ? score + " / " + total + ". Lesson checked on this device. Iri somo rirabitswe kuri iki gikoresho."
+      : score + " / " + total + ". You need " + needToPass(total) + " to check the lesson. Ongera ugerageze.";
+  }
+
+  function resetQuiz(form) {
+    form.querySelectorAll("input").forEach(function (input) {
+      input.disabled = false;
+      input.checked = false;
+    });
+    form.querySelectorAll(".choice").forEach(function (label) {
+      label.classList.remove("right", "wrong");
+    });
+    var status = document.getElementById("quiz-status");
+    if (status) status.textContent = "";
+  }
+
+  function route() {
+    var hash = (location.hash || "#/").replace(/^#/, "");
+    var match = hash.match(/^\/lesson\/([a-z0-9-]+)$/);
+    if (!match) {
+      renderHome();
+    } else {
+      var lesson = lessonById(match[1]);
+      if (!lesson) renderMissing();
+      else renderLesson(lesson);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.body.addEventListener("click", function (event) {
+    var speakButton = event.target.closest(".speak");
+    if (speakButton) {
+      speak(speakButton.getAttribute("data-speak"), speakButton);
+      return;
+    }
+    if (event.target.id === "retry") {
+      var form = document.getElementById("quiz");
+      if (form) resetQuiz(form);
+    }
+  });
+
+  document.body.addEventListener("submit", function (event) {
+    if (event.target.id !== "quiz") return;
+    event.preventDefault();
+    grade(event.target);
+  });
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.addEventListener("voiceschanged", function () {});
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+
+  </script>
+</body>
+</html>
